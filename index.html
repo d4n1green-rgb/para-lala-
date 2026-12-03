@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#060418">
-<meta name="description" content="Felices dos años, mi niña preciosa 💙">
-<title>Para Lala · 22 de noviembre</title>
+<meta name="description" content="Un pedacito de mí para ti 💙">
+<title>Para Lala · Nuestra Historia</title>
 <style>
 /* ============================================================
-   VARIABLES
+   VARIABLES Y ESTILOS GENERALES
    ============================================================ */
 :root{
   --bg-dark:#060418;
@@ -40,29 +40,23 @@ body{
 }
 
 /* ============================================================
-   FONDO
+   FONDO ANIMADO
    ============================================================ */
 #stars{
-  position:fixed;inset:0;
-  width:100%;height:100%;
+  position:fixed;inset:0;width:100%;height:100%;
   z-index:0;pointer-events:none;
 }
 .particles{
-  position:fixed;inset:0;
-  pointer-events:none;z-index:1;overflow:hidden;
+  position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;
 }
 .particle{
-  position:absolute;
-  width:4px;height:4px;border-radius:50%;
-  background:var(--lavender);
-  box-shadow:0 0 8px var(--pink-glow);
-  animation:floatUp linear infinite;
-  opacity:.7;
+  position:absolute;width:4px;height:4px;border-radius:50%;
+  background:var(--lavender);box-shadow:0 0 8px var(--pink-glow);
+  animation:floatUp linear infinite;opacity:.7;
 }
 .particle.heart{
   background:transparent;box-shadow:none;
-  color:rgba(147,197,253,.55);
-  font-size:14px;width:auto;height:auto;
+  color:rgba(147,197,253,.55);font-size:14px;width:auto;height:auto;
   font-family:var(--font-serif);
 }
 @keyframes floatUp{
@@ -73,43 +67,32 @@ body{
 }
 
 /* ============================================================
-   CONTENEDORES
+   CONTENEDORES PRINCIPALES
    ============================================================ */
 .screen,.experience{
-  position:relative;z-index:2;
-  min-height:100vh;min-height:100dvh;
+  position:relative;z-index:2;min-height:100vh;min-height:100dvh;
 }
 .screen{display:none}
 .screen.active{display:flex}
 
-/* ============================================================
-   SPLASH
-   ============================================================ */
+/* SPLASH */
 .splash{
-  flex-direction:column;
-  align-items:center;justify-content:center;
+  flex-direction:column;align-items:center;justify-content:center;
   padding:2rem;text-align:center;gap:2rem;
 }
 .splash-msg{
-  font-family:var(--font-serif);
-  font-size:clamp(1.4rem,5vw,2.2rem);
-  font-style:italic;
-  color:var(--lavender);
-  max-width:520px;line-height:1.5;
-  opacity:0;
-  animation:fadeIn 2s ease .5s forwards;
+  font-family:var(--font-serif);font-size:clamp(1.4rem,5vw,2.2rem);
+  font-style:italic;color:var(--lavender);max-width:520px;line-height:1.5;
+  opacity:0;animation:fadeIn 2s ease .5s forwards;
 }
 .btn-primary{
   background:linear-gradient(135deg,var(--violet),var(--violet-deep));
-  border:1px solid var(--glass-border);
-  color:var(--white-soft);
-  padding:1rem 2rem;border-radius:50px;
-  font-size:1.05rem;font-family:var(--font-sans);
+  border:1px solid var(--glass-border);color:var(--white-soft);
+  padding:1rem 2rem;border-radius:50px;font-size:1.05rem;font-family:var(--font-sans);
   cursor:pointer;position:relative;overflow:hidden;
   box-shadow:0 0 30px rgba(139,92,246,.4),inset 0 0 20px rgba(196,181,253,.1);
   transition:transform .3s,box-shadow .3s;
-  opacity:0;
-  animation:fadeIn 1.5s ease 2s forwards;
+  opacity:0;animation:fadeIn 1.5s ease 2s forwards;
 }
 .btn-primary:hover,.btn-primary:active{
   transform:translateY(-2px) scale(1.02);
@@ -117,396 +100,268 @@ body{
 }
 @keyframes fadeIn{to{opacity:1}}
 
-/* ============================================================
-   EXPERIENCIA
-   ============================================================ */
+/* HUB (MENÚ DE ELECCIÓN) */
+.hub{
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem 1.2rem;gap:1.2rem;text-align:center;
+}
+.hub h1{
+  font-family:var(--font-serif);font-size:clamp(1.8rem,6vw,2.8rem);
+  font-weight:400;color:var(--white-soft);margin-bottom:.3rem;
+}
+.hub .subtitle{
+  color:var(--text-dim);font-size:.95rem;margin-bottom:1.5rem;max-width:420px;
+}
+.hub-cards{
+  display:grid;grid-template-columns:1fr;gap:1.1rem;width:100%;max-width:520px;
+}
+.hub-card{
+  background:var(--glass-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);border-radius:20px;
+  padding:1.5rem 1.3rem;cursor:pointer;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  text-align:left;display:flex;gap:1rem;align-items:center;
+  color:var(--text);font-family:var(--font-sans);font-size:1rem;width:100%;
+}
+.hub-card:hover,.hub-card:active{
+  transform:translateY(-3px);border-color:var(--lavender);
+  box-shadow:0 10px 40px rgba(139,92,246,.25);
+}
+.hub-card .icon{font-size:2rem;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(240,171,252,.5));}
+.hub-card h3{
+  font-family:var(--font-serif);font-size:1.15rem;font-weight:400;
+  color:var(--white-soft);margin-bottom:.25rem;
+}
+.hub-card p{font-size:.85rem;color:var(--text-dim);margin:0;line-height:1.4;}
+
+/* EXPERIENCIAS */
 .experience{display:none;padding:0 0 4rem}
 .experience.active{display:block;animation:fadeIn .8s ease}
 
+.back-btn{
+  position:fixed;top:1rem;left:1rem;z-index:50;
+  background:var(--glass-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);color:var(--lavender);
+  width:42px;height:42px;border-radius:50%;font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.back-btn:hover{background:rgba(139,92,246,.25)}
+
 section.block{
-  padding:4rem 1.2rem;
-  max-width:720px;
-  margin:0 auto;
+  padding:4rem 1.2rem;max-width:720px;margin:0 auto;
 }
 .section-title{
-  font-family:var(--font-serif);
-  font-size:clamp(1.5rem,5vw,2.1rem);
-  font-weight:400;
-  color:var(--white-soft);
-  text-align:center;
-  margin-bottom:.4rem;
-  letter-spacing:.5px;
+  font-family:var(--font-serif);font-size:clamp(1.5rem,5vw,2.1rem);
+  font-weight:400;color:var(--white-soft);text-align:center;
+  margin-bottom:.4rem;letter-spacing:.5px;
 }
 .section-subtitle{
-  text-align:center;
-  color:var(--text-dim);
-  font-size:.9rem;
-  margin-bottom:2.5rem;
-  font-style:italic;
+  text-align:center;color:var(--text-dim);font-size:.9rem;
+  margin-bottom:2.5rem;font-style:italic;
 }
 
 /* ============================================================
-   HERO
+   ANIVERSARIO: COMPONENTES
    ============================================================ */
-.hero{
-  text-align:center;
-  padding:5rem 1.2rem 3rem;
-}
+.hero{text-align:center;padding:5rem 1.2rem 3rem;}
 .hero-date{
-  color:var(--pink-glow);
-  letter-spacing:4px;
-  font-size:.82rem;
-  text-transform:uppercase;
-  margin-bottom:1rem;
-  opacity:0;
-  animation:fadeIn 1.2s ease .3s forwards;
+  color:var(--pink-glow);letter-spacing:4px;font-size:.82rem;
+  text-transform:uppercase;margin-bottom:1rem;
+  opacity:0;animation:fadeIn 1.2s ease .3s forwards;
 }
 .hero-title{
-  font-family:var(--font-serif);
-  font-size:clamp(1.8rem,7vw,3rem);
-  font-weight:400;
-  color:var(--white-soft);
-  line-height:1.25;
-  margin-bottom:1rem;
-  opacity:0;
-  animation:fadeIn 1.5s ease .6s forwards;
+  font-family:var(--font-serif);font-size:clamp(1.8rem,7vw,3rem);
+  font-weight:400;color:var(--white-soft);line-height:1.25;
+  margin-bottom:1rem;opacity:0;animation:fadeIn 1.5s ease .6s forwards;
 }
 .hero-sub{
-  color:var(--lavender);
-  font-size:clamp(.95rem,3vw,1.05rem);
-  font-style:italic;
-  max-width:460px;
-  margin:0 auto;
-  opacity:0;
-  animation:fadeIn 1.5s ease 1s forwards;
+  color:var(--lavender);font-size:clamp(.95rem,3vw,1.05rem);
+  font-style:italic;max-width:460px;margin:0 auto;
+  opacity:0;animation:fadeIn 1.5s ease 1s forwards;
 }
 
-/* ============================================================
-   TIMELINE
-   ============================================================ */
-.timeline{
-  position:relative;
-  padding-left:2rem;
-  margin-top:1.5rem;
-}
+/* Timeline */
+.timeline{position:relative;padding-left:2rem;margin-top:1.5rem;}
 .timeline::before{
-  content:'';
-  position:absolute;
-  left:8px;top:0;bottom:0;
-  width:2px;
+  content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;
   background:linear-gradient(to bottom,transparent,var(--lavender),var(--violet),transparent);
   opacity:.5;
 }
 .tl-item{
-  position:relative;
-  padding:0 0 2.5rem 1rem;
-  opacity:0;transform:translateY(30px);
-  transition:opacity .8s ease,transform .8s ease;
+  position:relative;padding:0 0 2.5rem 1rem;
+  opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;
 }
 .tl-item.visible{opacity:1;transform:translateY(0)}
 .tl-item::before{
-  content:'';
-  position:absolute;
-  left:-1.65rem;top:.3rem;
-  width:14px;height:14px;
-  border-radius:50%;
-  background:var(--violet);
-  border:2px solid var(--lavender);
+  content:'';position:absolute;left:-1.65rem;top:.3rem;width:14px;height:14px;
+  border-radius:50%;background:var(--violet);border:2px solid var(--lavender);
   box-shadow:0 0 12px var(--violet);
 }
 .tl-date{
-  font-size:.78rem;
-  color:var(--pink-glow);
-  text-transform:uppercase;
-  letter-spacing:2px;
-  margin-bottom:.4rem;
+  font-size:.78rem;color:var(--pink-glow);text-transform:uppercase;
+  letter-spacing:2px;margin-bottom:.4rem;
 }
 .tl-title{
-  font-family:var(--font-serif);
-  font-size:1.15rem;
-  color:var(--white-soft);
-  margin-bottom:.5rem;
-  font-weight:400;
+  font-family:var(--font-serif);font-size:1.15rem;
+  color:var(--white-soft);margin-bottom:.5rem;font-weight:400;
 }
-.tl-text{
-  color:var(--text-dim);
-  font-size:.92rem;
-  line-height:1.7;
-}
+.tl-text{color:var(--text-dim);font-size:.92rem;line-height:1.7;}
 
-/* ============================================================
-   FOTOS
-   ============================================================ */
+/* Fotos */
 .photo-slot{
-  margin:0 0 2rem;
-  aspect-ratio:4/3;
-  border-radius:14px;
+  margin:0 0 2rem;aspect-ratio:4/3;border-radius:14px;
   background:linear-gradient(135deg,rgba(107,70,193,.15),rgba(196,181,253,.06));
   border:1px dashed rgba(196,181,253,.35);
   display:flex;align-items:center;justify-content:center;
   overflow:hidden;position:relative;
 }
-.photo-slot img{
-  width:100%;height:100%;
-  object-fit:cover;border-radius:14px;
-  display:block;
-}
+.photo-slot img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;}
 .photo-slot:not(.has-image){display:none}
 .photo-slot.has-image{border-color:transparent;border-style:solid}
 
-/* ============================================================
-   OBJETOS
-   ============================================================ */
-.objects-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:.9rem;
-}
+/* Objetos */
+.objects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;}
 .object-card{
-  background:var(--glass-bg);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--glass-border);
-  border-radius:16px;
-  padding:1.4rem .9rem;
-  text-align:center;
-  cursor:pointer;
-  transition:transform .3s,border-color .3s,box-shadow .3s;
+  background:var(--glass-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--glass-border);border-radius:16px;padding:1.4rem .9rem;
+  text-align:center;cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s;
   display:flex;flex-direction:column;align-items:center;gap:.6rem;
-  color:var(--text);
-  font-family:var(--font-sans);
-  font-size:1rem;
-  width:100%;
+  color:var(--text);font-family:var(--font-sans);font-size:1rem;width:100%;
 }
 .object-card:hover,.object-card:active{
-  transform:translateY(-3px);
-  border-color:var(--lavender);
+  transform:translateY(-3px);border-color:var(--lavender);
   box-shadow:0 8px 30px rgba(139,92,246,.3);
 }
-.object-emoji{
-  font-size:2rem;
-  filter:drop-shadow(0 0 8px rgba(196,181,253,.5));
-}
-.object-name{
-  font-family:var(--font-serif);
-  font-size:.88rem;
-  color:var(--white-soft);
-  line-height:1.3;
-}
+.object-emoji{font-size:2rem;filter:drop-shadow(0 0 8px rgba(196,181,253,.5));}
+.object-name{font-family:var(--font-serif);font-size:.88rem;color:var(--white-soft);line-height:1.3;}
 
-/* ============================================================
-   MODAL
-   ============================================================ */
-.modal{
-  position:fixed;inset:0;
-  background:rgba(3,0,16,.85);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  z-index:100;
-  display:none;align-items:center;justify-content:center;
-  padding:1.5rem;opacity:0;
-  transition:opacity .3s;
-}
-.modal.open{display:flex;opacity:1}
-.modal-content{
-  background:linear-gradient(135deg,rgba(30,20,60,.96),rgba(20,8,43,.96));
-  border:1px solid var(--glass-border);
-  border-radius:20px;
-  padding:2rem 1.5rem;
-  max-width:440px;width:100%;
-  text-align:center;position:relative;
-  transform:scale(.9);
-  transition:transform .3s;
-}
-.modal.open .modal-content{transform:scale(1)}
-.modal-close{
-  position:absolute;top:.6rem;right:.9rem;
-  background:none;border:none;
-  color:var(--lavender);font-size:1.5rem;
-  cursor:pointer;line-height:1;
-}
-.modal-emoji{font-size:2.5rem;margin-bottom:1rem;display:block}
-.modal-title{
-  font-family:var(--font-serif);
-  font-size:1.2rem;
-  color:var(--white-soft);
-  margin-bottom:.8rem;font-weight:400;
-}
-.modal-text{
-  color:var(--text-dim);
-  font-size:.92rem;line-height:1.7;
-}
-
-/* ============================================================
-   MENSAJES
-   ============================================================ */
-.messages-list{display:flex;flex-direction:column;gap:1rem}
+/* Mensajes */
+.messages-list{display:flex;flex-direction:column;gap:1rem;}
 .message-item{
-  background:var(--glass-bg);
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  border:1px solid var(--glass-border);
-  border-left:3px solid var(--violet);
-  border-radius:12px;
-  padding:1rem 1.2rem;
-  color:var(--text);
-  font-size:.92rem;
-  opacity:0;transform:translateX(-20px);
-  transition:opacity .6s ease,transform .6s ease;
+  background:var(--glass-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--glass-border);border-left:3px solid var(--violet);
+  border-radius:12px;padding:1rem 1.2rem;color:var(--text);font-size:.92rem;
+  opacity:0;transform:translateX(-20px);transition:opacity .6s ease,transform .6s ease;
 }
 .message-item.visible{opacity:1;transform:translateX(0)}
 
-/* ============================================================
-   CARTA (AHORA ES UN BLOQUE FIJO Y VISIBLE)
-   ============================================================ */
+/* Carta Fija */
 .letter{
   background:linear-gradient(135deg,rgba(245,243,255,.05),rgba(196,181,253,.03));
-  border:1px solid var(--glass-border);
-  border-radius:16px;
-  padding:2rem 1.5rem;
-  margin-top:1rem;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border:1px solid var(--glass-border);border-radius:16px;
+  padding:2rem 1.5rem;margin-top:1rem;box-shadow:0 10px 30px rgba(0,0,0,0.2);
 }
 .letter p{
-  font-family:var(--font-serif);
-  font-size:1.05rem;line-height:1.85;
-  color:var(--text);
-  margin-bottom:1.2rem;
-  font-style:italic;
+  font-family:var(--font-serif);font-size:1.05rem;line-height:1.85;
+  color:var(--text);margin-bottom:1.2rem;font-style:italic;
 }
 .letter p:last-child{margin-bottom:0}
 .letter .signature{
-  text-align:right;
-  color:var(--lavender);
-  margin-top:1.5rem;
-  font-style:italic;
-  font-size:1.1rem;
+  text-align:right;color:var(--lavender);margin-top:1.5rem;
+  font-style:italic;font-size:1.1rem;
 }
 
-/* ============================================================
-   FUTURO
-   ============================================================ */
-.future-stars{
-  position:relative;
-  height:180px;
-  margin:2rem 0 1.5rem;
-  overflow:hidden;
-}
+/* Futuro */
+.future-stars{position:relative;height:180px;margin:2rem 0 1.5rem;overflow:hidden;}
 .star-a,.star-b{
-  position:absolute;top:50%;
-  width:16px;height:16px;border-radius:50%;
+  position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
   background:radial-gradient(circle,#fff,var(--lavender));
   box-shadow:0 0 20px var(--lavender),0 0 40px var(--pink-glow);
   transform:translateY(-50%);
 }
 .star-a{left:10%;animation:starMoveA 5s ease-in-out infinite}
 .star-b{right:10%;animation:starMoveB 5s ease-in-out infinite}
-@keyframes starMoveA{
-  0%,100%{transform:translate(0,-50%)}
-  50%{transform:translate(40vw,-50%)}
-}
-@keyframes starMoveB{
-  0%,100%{transform:translate(0,-50%)}
-  50%{transform:translate(-40vw,-50%)}
-}
+@keyframes starMoveA{0%,100%{transform:translate(0,-50%)}50%{transform:translate(40vw,-50%)}}
+@keyframes starMoveB{0%,100%{transform:translate(0,-50%)}50%{transform:translate(-40vw,-50%)}}
 .meet-spark{
-  position:absolute;top:50%;left:50%;
-  width:12px;height:12px;
-  transform:translate(-50%,-50%) scale(.5);
-  border-radius:50%;
-  background:radial-gradient(circle,#fff,transparent);
-  opacity:0;
+  position:absolute;top:50%;left:50%;width:12px;height:12px;
+  transform:translate(-50%,-50%) scale(.5);border-radius:50%;
+  background:radial-gradient(circle,#fff,transparent);opacity:0;
   animation:sparkPulse 5s ease-in-out infinite;
 }
 @keyframes sparkPulse{
   0%,40%,60%,100%{opacity:0;transform:translate(-50%,-50%) scale(.5)}
   50%{opacity:1;transform:translate(-50%,-50%) scale(3.5)}
 }
-@media (max-width:380px){
-  @keyframes starMoveA{0%,100%{transform:translate(0,-50%)}50%{transform:translate(36vw,-50%)}}
-  @keyframes starMoveB{0%,100%{transform:translate(0,-50%)}50%{transform:translate(-36vw,-50%)}}
-}
 .future-quote{
-  text-align:center;
-  font-family:var(--font-serif);
-  font-style:italic;
-  font-size:1.02rem;
-  color:var(--lavender);
-  line-height:1.75;
-  padding:0 .5rem;
+  text-align:center;font-family:var(--font-serif);font-style:italic;
+  font-size:1.02rem;color:var(--lavender);line-height:1.75;padding:0 .5rem;
 }
 
-/* ============================================================
-   MENSAJE FINAL
-   ============================================================ */
-.final-block{
-  text-align:center;
-  padding:3rem 1.5rem 6rem;
-  max-width:620px;
-  margin:0 auto;
-}
-.heart-glow{
-  width:90px;height:90px;
-  margin:0 auto 2rem;
-  display:flex;align-items:center;justify-content:center;
-}
+/* Final */
+.final-block{text-align:center;padding:3rem 1.5rem 6rem;max-width:620px;margin:0 auto;}
+.heart-glow{width:90px;height:90px;margin:0 auto 2rem;display:flex;align-items:center;justify-content:center;}
 .heart-glow::before{
-  content:'💙';
-  font-size:3.5rem;
+  content:'💙';font-size:3.5rem;
   filter:drop-shadow(0 0 20px var(--blue-heart)) drop-shadow(0 0 40px var(--violet));
   animation:heartBeat 2s ease-in-out infinite;
 }
-@keyframes heartBeat{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.15)}
-}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 .final-text{
-  font-family:var(--font-serif);
-  font-size:1.02rem;
-  line-height:1.95;
-  color:var(--text);
-  font-style:italic;
-  white-space:pre-line;
+  font-family:var(--font-serif);font-size:1.02rem;line-height:1.95;
+  color:var(--text);font-style:italic;white-space:pre-line;
 }
+
+/* ============================================================
+   CUMPLEAÑOS: COMPONENTES
+   ============================================================ */
+.birthday-hero{text-align:center;padding:5rem 1.2rem 2rem;position:relative;}
+.birthday-21{
+  font-family:var(--font-serif);font-size:clamp(5rem,22vw,9rem);font-weight:400;
+  background:linear-gradient(135deg,#f0abfc,#c4b5fd,#a78bfa);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;filter:drop-shadow(0 0 30px rgba(240,171,252,.5));
+  animation:floatNum 4s ease-in-out infinite;display:inline-block;
+}
+@keyframes floatNum{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.birthday-title{
+  font-family:var(--font-serif);font-size:1.3rem;color:var(--white-soft);
+  margin-top:1rem;font-weight:400;
+}
+.birthday-date{
+  color:var(--pink-glow);letter-spacing:3px;font-size:.82rem;
+  text-transform:uppercase;margin-top:.4rem;
+}
+.wish-card{
+  background:var(--glass-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);border-radius:16px;padding:1.4rem;
+  margin-bottom:1rem;position:relative;overflow:hidden;
+}
+.wish-card::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:conic-gradient(from 0deg,transparent,rgba(240,171,252,.08),transparent);
+  animation:shimmer 6s linear infinite;pointer-events:none;
+}
+@keyframes shimmer{to{transform:rotate(360deg)}}
+.wish-card h4{
+  font-family:var(--font-serif);color:var(--white-soft);font-size:1.05rem;
+  margin-bottom:.4rem;font-weight:400;position:relative;
+}
+.wish-card p{color:var(--text-dim);font-size:.9rem;line-height:1.6;position:relative;}
 
 /* ============================================================
    MÚSICA
    ============================================================ */
 .music-toggle{
-  position:fixed;
-  bottom:1rem;right:1rem;
-  width:48px;height:48px;border-radius:50%;
-  background:var(--glass-bg);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border:1px solid var(--glass-border);
-  color:var(--lavender);
-  font-size:1.15rem;cursor:pointer;
-  z-index:50;
+  position:fixed;bottom:1rem;right:1rem;width:48px;height:48px;border-radius:50%;
+  background:var(--glass-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);color:var(--lavender);
+  font-size:1.15rem;cursor:pointer;z-index:50;
   display:flex;align-items:center;justify-content:center;
   transition:background .2s,transform .2s,color .2s;
 }
 .music-toggle:hover{background:rgba(139,92,246,.3);transform:scale(1.05)}
-.music-toggle.playing{
-  color:var(--pink-glow);
-  box-shadow:0 0 20px rgba(240,171,252,.5);
-}
+.music-toggle.playing{color:var(--pink-glow);box-shadow:0 0 20px rgba(240,171,252,.5);}
 
 /* ============================================================
-   MOVIMIENTO REDUCIDO
+   MOVIMIENTO REDUCIDO Y RESPONSIVE
    ============================================================ */
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{
-    animation-duration:.01ms !important;
-    animation-iteration-count:1 !important;
-    transition-duration:.01ms !important;
-    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important;
   }
 }
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
 @media (min-width:640px){
   .objects-grid{grid-template-columns:repeat(3,1fr)}
   section.block{padding:5rem 2rem}
@@ -524,25 +379,46 @@ section.block{
   <button id="open-surprise" class="btn-primary">Abrir mi sorpresa 💙</button>
 </section>
 
-<!-- EXPERIENCIA -->
-<div id="experience" class="experience">
+<!-- HUB (MENÚ) -->
+<section id="hub" class="screen hub">
+  <h1>Para Lala</h1>
+  <p class="subtitle">Elige por dónde quieres empezar, mi vida.</p>
 
-  <!-- HERO -->
+  <div class="hub-cards">
+    <button class="hub-card" id="go-aniversario">
+      <span class="icon">💙</span>
+      <div>
+        <h3>Nuestro aniversario</h3>
+        <p>22 de noviembre · Nuestra historia, nuestros recuerdos, y todo lo que viene.</p>
+      </div>
+    </button>
+
+    <button class="hub-card" id="go-cumple">
+      <span class="icon">🎂</span>
+      <div>
+        <h3>Tu cumpleaños</h3>
+        <p>8 de diciembre · Feliz 21, mi niña preciosa.</p>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- EXPERIENCIA ANIVERSARIO -->
+<div id="aniversario" class="experience">
+  <button class="back-btn" data-back>←</button>
+
   <section class="hero">
     <p class="hero-date">22 de noviembre</p>
     <h1 class="hero-title">Felices dos años,<br>mi vida.</h1>
     <p class="hero-sub">Dos años desde que decidimos empezar esto juntos.</p>
   </section>
 
-  <!-- SECCIÓN 1: HISTORIA -->
   <section class="block">
     <h2 class="section-title">Nuestra historia</h2>
     <p class="section-subtitle">Cómo empezó todo, y hasta dónde llegamos.</p>
 
     <div class="photo-slot">
-      <img src="foto-1.jpg" alt="Nosotros"
-           onload="this.parentElement.classList.add('has-image')"
-           onerror="this.remove()">
+      <img src="foto-1.jpg" alt="Nosotros" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
     </div>
 
     <div class="timeline">
@@ -589,59 +465,32 @@ section.block{
     </div>
   </section>
 
-  <!-- SECCIÓN 2: OBJETOS -->
   <section class="block">
     <h2 class="section-title">Pequeños pedacitos de mí</h2>
     <p class="section-subtitle">Cosas que te dejé, y que aunque estén lejos, siguen hablando de nosotros.</p>
 
     <div class="objects-grid">
-      <button class="object-card"
-              data-emoji="🖼️"
-              data-title="Gojo y Geto"
-              data-text="Te lo regalé cuando estaba en el servicio militar. Ahora está contigo en España, en tu cuarto. Y aunque sea una tontería, saber que lo tienes ahí me hace sentir un poco más cerca de ti.">
-        <span class="object-emoji">🖼️</span>
-        <span class="object-name">Cuadro de Gojo y Geto</span>
+      <button class="object-card" data-emoji="🖼️" data-title="Gojo y Geto" data-text="Te lo regalé cuando estaba en el servicio militar. Ahora está contigo en España, en tu cuarto. Y aunque sea una tontería, saber que lo tienes ahí me hace sentir un poco más cerca de ti.">
+        <span class="object-emoji">🖼️</span><span class="object-name">Cuadro de Gojo y Geto</span>
       </button>
-
-      <button class="object-card"
-              data-emoji="☯️"
-              data-title="Pulseras yin-yang"
-              data-text="Nuestras pulseras. Dos mitades del mismo símbolo. Aunque ahora estén en lugares distintos, siguen siendo parte de lo mismo. Como nosotros.">
-        <span class="object-emoji">☯️</span>
-        <span class="object-name">Pulseras yin-yang</span>
+      <button class="object-card" data-emoji="☯️" data-title="Pulseras yin-yang" data-text="Nuestras pulseras. Dos mitades del mismo símbolo. Aunque ahora estén en lugares distintos, siguen siendo parte de lo mismo. Como nosotros.">
+        <span class="object-emoji">☯️</span><span class="object-name">Pulseras yin-yang</span>
       </button>
-
-      <button class="object-card"
-              data-emoji="🧿"
-              data-title="Nudo de bruja"
-              data-text="Te lo di meses después de empezar nuestra complicidad. Un nudo que, según dicen, protege. Y yo quise que te protegiera a ti, en un lugar donde no puedo hacerlo yo todos los días.">
-        <span class="object-emoji">🧿</span>
-        <span class="object-name">Colgante nudo de bruja</span>
+      <button class="object-card" data-emoji="🧿" data-title="Nudo de bruja" data-text="Te lo di meses después de empezar nuestra complicidad. Un nudo que, según dicen, protege. Y yo quise que te protegiera a ti, en un lugar donde no puedo hacerlo yo todos los días.">
+        <span class="object-emoji">🧿</span><span class="object-name">Colgante nudo de bruja</span>
       </button>
-
-      <button class="object-card"
-              data-emoji="🐮"
-              data-title="Ortensia"
-              data-text="La vaca de peluche que te acompaña por las noches. El nombre lo elegiste tú. Saber que duerme contigo me calma un poco, no te voy a mentir.">
-        <span class="object-emoji">🐮</span>
-        <span class="object-name">Ortensia</span>
+      <button class="object-card" data-emoji="🐮" data-title="Ortensia" data-text="La vaca de peluche que te acompaña por las noches. El nombre lo elegiste tú. Saber que duerme contigo me calma un poco, no te voy a mentir.">
+        <span class="object-emoji">🐮</span><span class="object-name">Ortensia</span>
       </button>
-
-      <button class="object-card"
-              data-emoji="🧶"
-              data-title="Gatito de crochet"
-              data-text="El llavero de gato blanco. Te lo di para que te acompañara cuando salieras. Para que, cuando lo veas, te acuerdes de que estoy pensando en ti, aunque esté lejos.">
-        <span class="object-emoji">🧶</span>
-        <span class="object-name">Gatito blanco de crochet</span>
+      <button class="object-card" data-emoji="🧶" data-title="Gatito de crochet" data-text="El llavero de gato blanco. Te lo di para que te acompañara cuando salieras. Para que, cuando lo veas, te acuerdes de que estoy pensando en ti, aunque esté lejos.">
+        <span class="object-emoji">🧶</span><span class="object-name">Gatito blanco de crochet</span>
       </button>
     </div>
   </section>
 
-  <!-- SECCIÓN 3: COSAS QUE EXTRAÑO -->
   <section class="block">
     <h2 class="section-title">Cosas que extraño de ti</h2>
     <p class="section-subtitle">Sin filtros. Tal cual.</p>
-
     <div class="messages-list">
       <div class="message-item">Abrir los ojos y tenerte ahí, sin necesidad de encender el teléfono para saber de ti.</div>
       <div class="message-item">Quedarme dormido contigo. Y despertarme contigo. Eso que parece tan simple, pero que ahora vale oro.</div>
@@ -652,11 +501,9 @@ section.block{
     </div>
   </section>
 
-  <!-- SECCIÓN 4: CARTA (VISIBLE DIRECTAMENTE) -->
   <section class="block">
     <h2 class="section-title">Una carta para ti</h2>
     <p class="section-subtitle">Unas palabras que quería que leyeras con calma.</p>
-
     <div class="letter">
       <p>Mi Vida 🖤</p>
       <p>Hoy cumplimos dos años, y me puse a pensar en todas las vueltas que da la vida. Si a ese chamaquito de secundaria que apenas hablaba contigo me le hubieran dicho que hoy estaría escribiéndote esto, con todo lo que siento, probablemente se habría muerto de risa. xd</p>
@@ -671,30 +518,23 @@ section.block{
     </div>
   </section>
 
-  <!-- SECCIÓN 5: FUTURO -->
   <section class="block">
     <h2 class="section-title">El futuro que quiero contigo</h2>
     <p class="section-subtitle">Esto no es el final. Es solo una parte del camino.</p>
-
     <div class="future-stars" aria-hidden="true">
       <div class="star-a"></div>
       <div class="star-b"></div>
       <div class="meet-spark"></div>
     </div>
-
     <p class="future-quote">«No será para siempre, mi vida.<br>Nos volveremos a encontrar, volveremos a estar juntos<br>y recuperaremos todo el tiempo que ahora estamos perdiendo».</p>
   </section>
 
-  <!-- FOTO 2 -->
   <section class="block" style="padding-top:0">
     <div class="photo-slot">
-      <img src="foto-2.jpg" alt="Nosotros"
-           onload="this.parentElement.classList.add('has-image')"
-           onerror="this.remove()">
+      <img src="foto-2.jpg" alt="Nosotros" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
     </div>
   </section>
 
-  <!-- SECCIÓN 6: MENSAJE FINAL -->
   <section class="final-block">
     <div class="heart-glow" aria-hidden="true"></div>
     <p class="final-text">Si pudiera volver a aquel salón, sentarme a tu lado y no saber todo lo que vendría después... lo haría sin dudarlo.
@@ -705,6 +545,63 @@ Te amo muchísimo, mi niña preciosa.
 
 Felices dos de muchos años que celebraremos estar juntos, mi vida. 💙</p>
   </section>
+</div>
+
+<!-- EXPERIENCIA CUMPLEAÑOS -->
+<div id="cumple" class="experience">
+  <button class="back-btn" data-back>←</button>
+
+  <section class="birthday-hero">
+    <div class="birthday-21">21</div>
+    <h2 class="birthday-title">Feliz cumpleaños, mi vida 💙</h2>
+    <p class="birthday-date">8 de diciembre</p>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="photo-slot">
+      <img src="foto-3.jpg" alt="Lala" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">Mis deseos para ti</h2>
+    <p class="section-subtitle">Para esta nueva etapa en España.</p>
+    <div class="wish-card">
+      <h4>Que este año te traiga calma</h4>
+      <p>Que encuentres en España tu lugar, tu gente, tus momentos. Que la distancia pese menos y la vida allá te sonría.</p>
+    </div>
+    <div class="wish-card">
+      <h4>Que no dejes de ser tú</h4>
+      <p>Que sigas siendo la persona que eres, con esa chispa que tienes, con esa forma tan tuya de ver las cosas. No cambies por nadie.</p>
+    </div>
+    <div class="wish-card">
+      <h4>Que te permitas equivocarte</h4>
+      <p>Que este año te des permiso para no tener todo bajo control. Para dudar, para cambiar de opinión, para empezar de nuevo si hace falta.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="section-title">Una carta para ti</h2>
+    <p class="section-subtitle">Para que la leas cuando quieras, en el momento que necesites.</p>
+
+    <div class="letter">
+      <p>Mi niña preciosa,</p>
+      <p>Hoy cumples 21 años, y aunque no puedo estar ahí para darte un abrazo en persona, quería que supieras que estoy pensando en ti todo el día. En ti, en la persona que eres, en todo lo que has crecido, y en todo lo que todavía te queda por vivir.</p>
+      <p>21 años. Es una edad rara y bonita a la vez. Es el momento en el que empiezas a ser adulta de verdad, pero sin perder esa chispa que te hace ser tú. Y yo, desde aquí, quiero desearte que este año sea tuyo. Que lo vivas como quieras vivirlo, que te equivoques si hace falta, que te rías, que te permitas cosas, que no te exijas tanto.</p>
+      <p>Sé que estar en España no está siendo fácil. Sé que hay días en los que todo pesa más de la cuenta. Pero también sé que eres más fuerte de lo que crees, y que vas a salir de esta etapa siendo todavía más tú. Y quiero que sepas que estoy aquí, al otro lado, para lo que necesites. Para escucharte, para apoyarte, para recordarte lo mucho que vales.</p>
+      <p>Ojalá pudiera estar ahí para verte soplar las velas. Ojalá pudiera darte el regalo en persona, verte abrirlo, verte sonreír. Pero ya habrá tiempo para eso. Porque pienso celebrar contigo muchos cumpleaños más. Muchos. Y este es solo el primero de una lista que no pienso terminar.</p>
+      <p>Feliz cumpleaños, mi vida. Feliz 21. Te quiero muchísimo.</p>
+      <p class="signature">Tu Angel 🤍</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="photo-slot">
+      <img src="foto-4.jpg" alt="Lala" onload="this.parentElement.classList.add('has-image')" onerror="this.remove()">
+    </div>
+  </section>
+
+  <p class="final-text" style="text-align:center; padding:0 1.5rem 4rem; color:var(--lavender); font-size:1.05rem;">«Y ojalá esto sea solo el comienzo: porque pienso celebrar contigo muchísimos cumpleaños más. Todos los que pueda. Todos los que me dejes». 💙</p>
 </div>
 
 <!-- MODAL -->
@@ -719,8 +616,15 @@ Felices dos de muchos años que celebraremos estar juntos, mi vida. 💙</p>
 
 <!-- MÚSICA -->
 <button id="music-toggle" class="music-toggle" aria-label="Activar o silenciar música" title="Activar música">♪</button>
-<audio id="bg-music" loop preload="auto">
+
+<!-- Pista de audio 1: Aniversario -->
+<audio id="bg-music-aniversario" loop preload="auto">
   <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Pista de audio 2: Cumpleaños -->
+<audio id="bg-music-cumple" loop preload="auto">
+  <source src="musica-cumple.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -744,8 +648,7 @@ Felices dos de muchos años que celebraremos estar juntos, mi vida. 💙</p>
     const count = Math.min(120, Math.floor(window.innerWidth / 8));
     for (let i = 0; i < count; i++) {
       stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
+        x: Math.random() * W, y: Math.random() * H,
         r: Math.random() * 1.3 * dpr + 0.3,
         a: Math.random() * 0.5 + 0.2,
         speed: Math.random() * 0.02 + 0.005,
@@ -783,8 +686,7 @@ Felices dos de muchos años que celebraremos estar juntos, mi vida. 💙</p>
     p.style.animationDuration = (8 + Math.random() * 8) + 's';
     if (!isHeart) {
       const size = (2 + Math.random() * 3) + 'px';
-      p.style.width = size;
-      p.style.height = size;
+      p.style.width = size; p.style.height = size;
     }
     particlesEl.appendChild(p);
     setTimeout(() => p.remove(), 17000);
@@ -794,14 +696,78 @@ Felices dos de muchos años que celebraremos estar juntos, mi vida. 💙</p>
     setInterval(spawnParticle, 1600);
   }
 
-  /* ---------- NAVEGACIÓN ---------- */
+  /* ---------- NAVEGACIÓN Y AUDIO ---------- */
+  const audioAniv = document.getElementById('bg-music-aniversario');
+  const audioCumple = document.getElementById('bg-music-cumple');
+  const musicBtn = document.getElementById('music-toggle');
+  let activeAudio = audioAniv; // Por defecto
+
   function show(id) {
+    // Ocultar todo
     document.querySelectorAll('.screen, .experience').forEach(el => el.classList.remove('active'));
+    // Mostrar el seleccionado
     const el = document.getElementById(id);
     if (el) el.classList.add('active');
     window.scrollTo(0, 0);
+
+    // Lógica para cambiar la música de fondo
+    audioAniv.pause();
+    audioCumple.pause();
+    
+    if (id === 'aniversario') {
+      activeAudio = audioAniv;
+    } else if (id === 'cumple') {
+      activeAudio = audioCumple;
+    } else {
+      activeAudio = null; // En el menú o splash no suena nada automáticamente
+    }
+
+    // Actualizar el botón de música
+    if (activeAudio && !activeAudio.paused) {
+      musicBtn.classList.add('playing');
+      musicBtn.textContent = '♪';
+    } else {
+      musicBtn.classList.remove('playing');
+      musicBtn.textContent = '♪';
+    }
   }
-  document.getElementById('open-surprise').addEventListener('click', () => show('experience'));
+
+  document.getElementById('open-surprise').addEventListener('click', () => show('hub'));
+  document.getElementById('go-aniversario').addEventListener('click', () => show('aniversario'));
+  document.getElementById('go-cumple').addEventListener('click', () => show('cumple'));
+  
+  document.querySelectorAll('[data-back]').forEach(b => {
+    b.addEventListener('click', () => show('hub'));
+  });
+
+  /* ---------- BOTÓN DE MÚSICA GLOBAL ---------- */
+  musicBtn.addEventListener('click', () => {
+    if (!activeAudio) {
+      // Si estamos en el splash o menú, por defecto activamos la del aniversario
+      activeAudio = audioAniv;
+    }
+
+    if (activeAudio.paused) {
+      const playPromise = activeAudio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicBtn.classList.add('playing');
+          musicBtn.textContent = '♪';
+        }).catch(error => {
+          console.error("No se pudo reproducir.", error);
+          musicBtn.textContent = '❌';
+        });
+      }
+    } else {
+      activeAudio.pause();
+      musicBtn.classList.remove('playing');
+      musicBtn.textContent = '🔇';
+    }
+  });
+
+  // Manejo de errores de audio
+  audioAniv.addEventListener('error', () => { console.log('Falta musica.mp3'); });
+  audioCumple.addEventListener('error', () => { console.log('Falta musica-cumple.mp3'); });
 
   /* ---------- REVEAL ON SCROLL ---------- */
   if ('IntersectionObserver' in window) {
@@ -829,7 +795,6 @@ Felices dos de muchos años que celebraremos estar juntos, mi vida. 💙</p>
     modalTitle.textContent = card.dataset.title || '';
     modalText.textContent = card.dataset.text || '';
     modal.classList.add('open');
-    playClick();
   }
   function closeModal() { modal.classList.remove('open'); }
 
@@ -842,40 +807,8 @@ Felices dos de muchos años que celebraremos estar juntos, mi vida. 💙</p>
     if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 
-  /* ---------- AUDIO ---------- */
-  const audio = document.getElementById('bg-music');
-  const musicBtn = document.getElementById('music-toggle');
-
-  audio.addEventListener('error', (e) => {
-    console.error("Error de audio: No se pudo cargar 'musica.mp3'.", e);
-    musicBtn.textContent = '❌';
-    musicBtn.title = 'Error: falta musica.mp3';
-    musicBtn.style.opacity = '0.5';
-  });
-
-  musicBtn.addEventListener('click', () => {
-    if (audio.paused) {
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          musicBtn.classList.add('playing');
-          musicBtn.textContent = '♪';
-          musicBtn.title = 'Silenciar';
-        }).catch(error => {
-          console.error("No se pudo reproducir.", error);
-          musicBtn.textContent = '❌';
-        });
-      }
-    } else {
-      audio.pause();
-      musicBtn.classList.remove('playing');
-      musicBtn.textContent = '🔇';
-      musicBtn.title = 'Activar música';
-    }
-  });
-
   console.log('%c💙 Para Lala — hecho con cariño', 'color:#93c5fd;font-size:13px');
 })();
 </script>
 </body>
-           </html>
+       </html>
